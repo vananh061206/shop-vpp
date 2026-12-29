@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#F0F5F4"/>
+  <circle cx="200" cy="200" r="142" fill="#FFFFFF" opacity="0.75"/>
+  <rect x="76" y="152" width="248" height="124" rx="34" fill="#D4ECE8" stroke="#2F756D" stroke-width="3"/>
+  <line x1="94" y1="186" x2="306" y2="186" stroke="#2F756D" stroke-width="4" stroke-dasharray="10 6"/>
+  <rect x="278" y="176" width="30" height="20" rx="6" fill="#E39AA7"/>
+  <rect x="118" y="218" width="164" height="34" rx="10" fill="#FFFFFF" opacity="0.88"/>
+  <text x="200" y="241" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2F756D">STATIONERY</text>
+</svg>

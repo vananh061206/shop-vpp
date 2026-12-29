@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#FCEEF7"/>
+  <circle cx="200" cy="200" r="142" fill="#FFFFFF" opacity="0.75"/>
+  <rect x="96" y="80" width="208" height="242" rx="16" fill="#FFFFFF" stroke="#E5B7CE" stroke-width="3"/>
+  <circle cx="156" cy="144" r="30" fill="#F8BBD0"/>
+  <circle cx="146" cy="140" r="4" fill="#2B3332"/>
+  <circle cx="166" cy="140" r="4" fill="#2B3332"/>
+  <path d="M148 152 Q156 160 164 152" stroke="#2B3332" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <polygon points="244,114 253,134 275,136 258,150 263,172 244,160 225,172 230,150 213,136 235,134" fill="#FFE082"/>
+  <rect x="122" y="200" width="84" height="40" rx="20" fill="#B2DFDB"/>
+  <text x="164" y="226" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#2F756D">GOOD</text>
+  <path d="M244 242 C226 226 218 206 232 198 C240 194 244 202 244 202 C244 202 248 194 256 198 C270 206 262 226 244 242 Z" fill="#F48FB1"/>
+  <rect x="128" y="264" width="144" height="28" rx="14" fill="#D1C4E9"/>
+  <text x="200" y="283" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#512DA8">HELLO TODAY</text>
+</svg>
