@@ -174,9 +174,6 @@ $activeNav = $tab === 'admin' ? 'admin_login' : $tab;
         <button class="btn btn-accent btn-block" type="submit">Tạo tài khoản</button>
       </form>
     <?php elseif ($tab === 'admin'): ?>
-      <p style="font-size:13px; color:var(--muted); margin-top:0;">
-        Khu vực dành riêng cho tài khoản <strong>Admin duy nhất</strong> của cửa hàng.
-      </p>
       <form method="post">
         <?= csrfField() ?>
         <input type="hidden" name="action" value="admin_login">
@@ -191,9 +188,6 @@ $activeNav = $tab === 'admin' ? 'admin_login' : $tab;
         <button class="btn btn-accent btn-block" type="submit">Đăng nhập Quản trị</button>
       </form>
     <?php else: ?>
-      <p style="font-size:13px; color:var(--muted); margin-top:0;">
-        Đăng nhập bằng tài khoản <strong>Khách hàng</strong> (hoặc tài khoản Admin).
-      </p>
       <form method="post">
         <?= csrfField() ?>
         <input type="hidden" name="action" value="login">
