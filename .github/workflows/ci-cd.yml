@@ -1,0 +1,110 @@
+name: CI/CD
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test ${{ matrix.db }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        db:
+          - mysql:8.4
+          - mariadb:10.11
+
+    services:
+      db:
+        image: ${{ matrix.db }}
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: shop_vpp_test
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: shop_vpp_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="sh -c 'if command -v mariadb-admin >/dev/null 2>&1; then mariadb-admin ping -h 127.0.0.1 -uroot -proot; else mysqladmin ping -h 127.0.0.1 -uroot -proot; fi'"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          extensions: mysqli, pdo_mysql, mbstring
+
+      - name: Kiểm tra cú pháp PHP
+        run: |
+          find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
+
+      - name: Kiểm tra schema.sql trên ${{ matrix.db }}
+        run: |
+          if ! command -v mysql >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y mysql-client
+          fi
+          OPTS=""
+          case "${{ matrix.db }}" in
+            mysql:*) OPTS="--get-server-public-key" ;;
+          esac
+          if [ -f schema.sql ]; then
+            mysql $OPTS -h 127.0.0.1 -P 3306 -u root -proot shop_vpp_test < schema.sql
+            mysql $OPTS -h 127.0.0.1 -P 3306 -u root -proot shop_vpp_test -e "SHOW TABLES;"
+          else
+            echo "Không thấy schema.sql ở thư mục gốc — kiểm tra lại thư mục database/."
+            exit 1
+          fi
+
+  bicep:
+    name: bicep
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Kiểm tra tệp Bicep
+        run: |
+          if [ -z "$(find . -name '*.bicep' -not -path './.git/*' -print -quit)" ]; then
+            echo "Chưa có tệp .bicep nào trong kho — thêm tệp .bicep vào thư mục deploy/ khi cần kiểm tra hạ tầng."
+          else
+            find . -name '*.bicep' -not -path './.git/*' -print0 | while IFS= read -r -d '' f; do
+              echo "Đang kiểm tra: $f"
+              az bicep build --file "$f"
+            done
+          fi
+
+  deploy:
+    name: deploy
+    needs: [test, bicep]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Đóng gói phần mềm
+        run: |
+          PKG="/tmp/shop-vpp-${{ github.sha }}.tar.gz"
+          tar -czf "$PKG" \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='deploy' \
+            --exclude='uploads/*' \
+            .
+          echo "PKG_PATH=$PKG" >> "$GITHUB_ENV"
+
+      - name: Lưu gói artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: shop-vpp-release
+          path: ${{ env.PKG_PATH }}
